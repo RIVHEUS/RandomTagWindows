@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RandomTagWindows</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background-color: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        #startButton {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: #ff4757;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            z-index: 100;
+            position: relative;
+        }
+        
+        .tag {
+            position: absolute;
+            width: 200px;
+            height: 95px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            animation: fadeIn 0.2s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        .tag-top {
+            height: 40%;
+            background-color: rgb(240, 251, 255);
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+        }
+        
+        .circles {
+            display: flex;
+            gap: 5px;
+            margin-right: 15px;
+        }
+        
+        .circle {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+        }
+        
+        .one { background-color: #EB3D15; }
+        .two { background-color: #074fec6c; }
+        .three { background-color: #FAFF3D; }
+        
+        .tag-title {
+            font-size: 15px;
+            font-weight: normal;
+            color: #333;
+        }
+        
+        .tag-bottom {
+            height: 60%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 20px;
+            text-align: center;
+            font-weight: normal;
+            font-size: 15.5px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <button id="startButton"></button>
+
+    <script>
+        const startButton = document.getElementById('startButton');
+        const messages = [
+            "早点睡觉", 
+            "按时喝水", 
+            "别熬夜", 
+            "记得少吃零食", 
+            "多锻炼", 
+            "常开心", 
+            "保持微笑", 
+            "事事顺心，万事如意", 
+            "财来财来", 
+            "远离垃圾人和垃圾事",
+            "笑一个",
+            "请签收你的好运",
+            "给自己放个假",
+            "出去走走吧",
+            "一起去看日落吧",
+            "别强迫自己做不喜欢的事情",
+            "今日心情，晴空万里",
+            "相信你自己",
+            "起来活动一下"
+        ];
+        const colors = [
+            "#FFB6C1", "#FFD700", "#98FB98", "#87CEEB", "#DDA0DD",
+            "#F0E68C", "#E6E6FA", "#FFA07A", "#20B2AA", "#FF69B4",
+            "#7FFFD4", "#FFFACD", "#ADD8E6", "#F08080", "#90EE90",
+            "#FFB347", "#B19CD9", "#77DD77", "#FF6961", "#AEC6CF"
+        ];
+        let tagCount = 0;
+        const maxTags = 100; // 最大标签数量，避免过多影响性能
+
+        startButton.addEventListener('click', function() {
+            // 隐藏按钮
+            this.style.display = 'none';
+            
+            // 开始创建标签
+            createTags();
+        });
+        
+        function createTags() {
+            const interval = setInterval(() => {
+                if (tagCount >= maxTags) {
+                    clearInterval(interval);
+                    return;
+                }
+                
+                createTag();
+                tagCount++;
+            }, 300);
+        }
+        
+        function createTag() {
+            const tag = document.createElement('div');
+            tag.className = 'tag';
+            
+            // 随机位置
+            const maxX = window.innerWidth - 340;
+            const maxY = window.innerHeight - 160;
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+            
+            tag.style.left = `${randomX}px`;
+            tag.style.top = `${randomY}px`;
+            
+            // 随机底部颜色
+            const randomColorIndex = Math.floor(Math.random() * colors.length);
+            const randomColor = colors[randomColorIndex];
+            
+            // 标签内容
+            tag.innerHTML = `
+                <div class="tag-top">
+                    <div class="circles">
+                        <div class="circle one"></div>
+                        <div class="circle two"></div>
+                        <div class="circle three"></div>
+                    </div>
+                    <div class="tag-title">温馨提示</div>
+                </div>
+                <div class="tag-bottom" style="background-color: ${randomColor};">
+                    ${getRandomMessage()}
+                </div>
+            `;
+            
+            document.body.appendChild(tag);
+        }
+        
+        function getRandomMessage() {
+            const randomIndex = Math.floor(Math.random() * messages.length);
+            return messages[randomIndex];
+        }
+    </script>
+</body>
+</html>
